@@ -1,0 +1,366 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+<title>Tricell Laboratories Inc.</title>
+
+<!-- Gemensamma JavaScript-filer -->
+<script language="JavaScript" type="text/javascript" src="scripts/leftmenu.js"> </script>
+
+<!-- Gemensamma CSS-filer -->
+<link rel="stylesheet" type="text/css" href="css/index.css">
+<link rel="stylesheet" type="text/css" href="css/leftmenu.css">
+
+<!-- Egna CSS-definitioner som berör endast denna sida -->
+<style type="text/css">
+
+.virusinfo
+{
+    border: 1px solid;
+    border-color: #000000;
+    margin-bottom: 20px;
+    padding: 20px;
+    font-size: 12px;
+    width: 500px;
+    background-color: #b9f6ff;
+}
+.topinfoleft
+{
+    font-size: 18px;
+    text-align: left;
+    vertical-align: middle;
+}
+.topinforight
+{
+    font-size: 14px;
+    text-align: right;
+    vertical-align: middle;
+}
+.editbutton
+{
+    border: 1px solid;
+    border-color: #000000;
+    border-collapse: collapse;
+    border-spacing: 0px;
+    padding: 5px;
+    background-color: #00b4cf;
+    text-align: left;
+    vertical-align: middle;
+    font-family: arial;
+    font-size: 14px;
+    width: 80px;
+    height: 30px;
+}
+.editbutton:hover
+{
+    background-color: #3070cf;
+}
+</style>
+
+
+<script language="JavaScript" type="text/javascript">
+
+function getQueryVariable(variable)  // General function to find wanted variable from web address
+{
+	var query = window.location.search.substring(1);
+	var vars = query.split("&");
+
+	for (var i=0; i<vars.length; i++)
+	{
+		var pair = vars[i].split("=");
+		if(pair[0]==variable)
+		{
+            return pair[1];
+		}
+	}
+}
+// Find and store name of virus
+var target = decodeURI(getQueryVariable("objectName"));
+console.log("target: "+target)
+
+function readXMLfile(objectName)  // Open research database from XML file, run next function
+{
+	var xmlhttp = new XMLHttpRequest();
+	xmlhttp.onload = function() 
+	{ 
+		getXMLdata(this);
+	};
+	xmlhttp.open("GET", "data/researchDatabase.xml", true);
+	xmlhttp.send();
+
+
+}
+function getXMLdata(xml) // Function for extracting data from XML file
+{
+	var xmlDoc = xml.responseXML;
+    objectcount = [];
+    objectcount = xmlDoc.getElementsByTagName("researchObject");
+
+    for(var i=0; i<objectcount.length; i++) // Find index of target virus, and store the sub-elements
+    {
+        find = xmlDoc.getElementsByTagName("objectName")[i].childNodes[0].nodeValue;
+        if(find == target)
+        {
+            var objectNumber = xmlDoc.getElementsByTagName("objectNumber")[i].childNodes[0].nodeValue;
+            var objectName = xmlDoc.getElementsByTagName("objectName")[i].childNodes[0].nodeValue;
+            var objectCreator = xmlDoc.getElementsByTagName("objectCreator")[i].childNodes[0].nodeValue;
+            var objectCreateDate = xmlDoc.getElementsByTagName("objectCreateDate")[i].childNodes[0].nodeValue;
+            var objectCreateTime = xmlDoc.getElementsByTagName("objectCreateTime")[i].childNodes[0].nodeValue;
+            var objectText = xmlDoc.getElementsByTagName("objectText")[i].childNodes[0].nodeValue;
+        }
+    }
+	// Fill info into corresponding containers
+	document.getElementById("info_objectNumber").innerHTML = objectNumber;
+	document.getElementById("info_objectName").innerHTML = objectName;
+	document.getElementById("info_objectCreator").innerHTML = objectCreator;
+	document.getElementById("info_objectCreateDate").innerHTML = objectCreateDate;
+	document.getElementById("info_objectCreateTime").innerHTML = objectCreateTime;
+    document.getElementById("info_objectText").innerHTML = objectText;
+	
+}
+
+</script>
+
+</head>
+
+
+<body onLoad="readXMLfile(target)">
+
+
+<!--         Sitemap start      -->
+
+<div id="leftsidebar" class="sidebar">
+	<a href="javascript:void(0)" class="closemenubutton" onclick="javascript:closeMenu()">X</a>
+	<b> <a href="company_presentation.html">Company Presentation</a> </b>
+	<a href="Pharmaceutical_Research.html">1. Pharmaceutical Research</a>
+	<a href="Natural_Resources.html">2. Natural Resources</a>
+	<a href="Shipping.html">3. Shipping</a>
+	<p >
+	<b> <a href="History.html">History</a> </b>
+	<p >
+	<b> <a href="Headquarters.html">Headquarters</a> </b>
+	<a href="Board_of_Directors.html">Board of Directors</a>
+	<a href="International_Suppliers.html">International Suppliers</a>
+	<a href="Kijuju_Laboratory.html">Kijuju Laboratory</a>
+	<a href="Mariehamn_Data_Lab.html">Mariehamn Data Lab</a>
+	<p >
+	<b> <a href="Personnel_Registry.html">Personnel Registry</a> </b>
+</div>
+
+<!--     LEFT MENU START      -->
+
+<div class="sidebar">
+	<a href="javascript:void(0)" class="closemenubutton" onclick="javascript:closeMenu()">X</a>
+	<b> <a href="company_presentation.html">Company Presentation</a> </b>
+	<a href="Pharmaceutical_Research.html">1. Pharmaceutical Research</a>
+	<a href="Natural_Resources.html">2. Natural Resources</a>
+	<a href="Shipping.html">3. Shipping</a>
+	<p >
+	<b> <a href="History.html">History</a> </b>
+	<p >
+	<b> <a href="Headquarters.html">Headquarters</a> </b>
+	<a href="Board_of_Directors.html">Board of Directors</a>
+	<a href="International_Suppliers.html">International Suppliers</a>
+	<a href="Kijuju_Laboratory.html">Kijuju Laboratory</a>
+	<a href="Mariehamn_Data_Lab.html">Mariehamn Data Lab</a>
+	<p >
+	<b> <a href="Personnel_Registry.html">Personnel Registry</a> </b>
+</div>
+
+<!--          LEFT MENU SLUT          -->
+
+<!--            HEADER START          -->
+
+<!-- SITEMAP START -->
+
+<div id="menubuttoncontainer">
+	<button class="openmenubutton" onclick="openMenu()">Sitemap</button>
+</div>
+
+<!-- SITEMAP SLUT -->
+
+<!-- header container start -->
+<div id="headercontainer">
+
+	<!-- Container left start -->
+
+	<div id="headerleft">
+		<img id="headerlogo" src="images/logo.gif" alt="Tricell Laboratories Inc.">
+	</div>
+
+	<!-- Container left slut -->
+
+	<!-- Container middle start -->
+
+	<div id="headermiddle">
+		<!--           Inre tabell social icons start        -->
+		<table>
+		 <tr>
+		  <td class="socialicon"> <a href="http://www.facebook.com"> <img src="images/social_fb.gif" alt="Facebook" border="0"> </a> </td>
+		  <td class="socialicon"> <a href="http://www.instagram.com"> <img src="images/social_insta.gif" alt="Instagram" border="0"> </a> </td>
+		  <td class="socialicon"> <a href="http://www.pinterest.com"> <img src="images/social_pin.gif" alt="Pinterest" border="0"> </a> </td>
+		  <td class="socialicon"> <a href="http://www.snapchat.com"> <img src="images/social_snap.gif" alt="Snapchat" border="0"> </a> </td>
+		  <td class="socialicon"> <a href="http://www.twitter.com"> <img src="images/social_twitter.gif" alt="Twitter" border="0"> </a> </td>
+		  <td class="socialicon"> <a href="http://www.youtube.com"> <img src="images/social_youtube.gif" alt="Youtube" border="0"> </a> </td>
+		 </tr> 
+		</table>
+		<!--           Inre tabell social icons slut         -->
+	</div>
+
+	<!-- Container middle slut -->
+
+	<!-- Container right start -->
+
+	<div id="headerright">
+		<!--           Inre tabell kontaktuppgifter start    -->
+		<table>
+		 <tr>
+		  <td colspan="2" width="180" height="20" align="left" valign="middle"> <font class="contacttext">TRICELL LABORATORIES</font> </td>
+		 </tr> 
+		 <tr>
+		  <td class="contacticon"> <img src="images/contact_phone.gif" alt="Phone number"> </td>
+		  <td class="contactinfo"> +321-(555)-1234567 </td>
+		 </tr> 
+		 <tr>
+		  <td class="contacticon"> <img src="images/contact_fax.gif" alt="Fax"> </td>
+		  <td class="contactinfo"> +321-(555)-12345 </td>
+		 </tr> 
+		 <tr>
+		  <td class="contacticon"> <img src="images/contact_mail.gif" alt="E-mail address"> </td>
+		  <td class="contactinfo"> info@tricell.com </td>
+		 </tr> 
+		 <tr>
+		  <td class="contacticon"> <img src="images/contact_web.gif" alt="Web address"> </td>
+		  <td class="contactinfo"> www.tricell.com </td>
+		 </tr> 
+		</table>
+		<!--         Inre tabell kontaktuppgifter slut        -->
+	</div>
+
+	<!-- Container right slut -->
+
+</div>
+<!-- header container slut -->
+<div style="clear: both;"></div>
+
+<!--                        HEADER SLUT                           -->
+
+<!--                        Meny start                            -->
+
+<div id="menucontainerback"> <!-- MED back knapp -->
+
+	<!-- Back-knapp start -->
+	<div class="menuitem">
+	<table>
+	 <tr>
+	   <td class="mainmenuicon"><a href="index.html"><img src="images/menu_back.png" alt="Back"></a></td>
+	 </tr>
+	</table>
+	</div>
+	<!-- Back-knapp slut -->
+
+	<!-- menu item start -->
+	<div class="menuitem">
+	<table>
+	 <tr>
+	  <td class="mainmenuicon"> <img src="images/menu_company.png" alt="Company" border="0"> </td>
+	  <td class="mainmenutext"> <a href="company_presentation.html">Company Presentation</a>&nbsp;&nbsp; </td>
+	  <td class="mainmenudivider"> </td>
+	 </tr>
+	</table>
+		<!-- Undermeny start -->
+		<div class="menudropitem">
+			<table>
+		 	 <tr> <td class="mainmenudroptext" colspan="2"> <a href="pharmaceutical_research.html">Pharmaceutical Research</a> </td> </tr>
+		 	 <tr> <td class="mainmenudroptext" colspan="2"> <a href="natural_resources.html">Natural Resources</a> </td> </tr>
+		 	 <tr> <td class="mainmenudroptext" colspan="2"> <a href="shipping.html">Shipping</a> </td> </tr>
+			</table>
+		</div>
+		<!-- Undermeny slut -->
+	</div>
+	<!-- menu item slut -->
+
+	<!-- menu item start -->
+	<div class="menuitem">
+		<table>
+		 <tr>
+		  <td class="mainmenuicon"> <img src="images/menu_history.png" alt="History" border="0"> </td>
+		  <td class="mainmenutext"> <a href="history.html">History</a>&nbsp;&nbsp; </td>
+		  <td class="mainmenudivider"> </td>
+		 </tr>
+		</table>
+	</div>
+	<!-- menu item slut -->
+
+	<!-- menu item start -->
+	<div class="menuitem">
+		<table>
+		 <tr>
+		  <td class="mainmenuicon"> <img src="images/menu_board.png" alt="Board" border="0"> </td>
+		  <td class="mainmenutext"> <a href="headquarters.html">Headquarters</a>&nbsp;&nbsp; </td>
+		  <td class="mainmenudivider"> </td>
+		 </tr>
+		</table>
+		<!-- Undermeny start -->
+		<div class="menudropitem">
+			<table>
+		 	 <tr> <td class="mainmenudroptext" colspan="2"> <a href="board_of_directors.html">Board of Directors</a> </td> </tr>
+		 	 <tr> <td class="mainmenudroptext" colspan="2"> <a href="international_suppliers.html">International Suppliers</a> </td> </tr>
+		 	 <tr> <td class="mainmenudroptext" colspan="2"> <a href="kijuju_laboratory.html">Kijuju Laboratory</a> </td> </tr>
+		 	 <tr> <td class="mainmenudroptext" colspan="2"> <a href="mariehamn_data_lab.html">Mariehamn Data Lab</a> </td> </tr>
+			</table>
+		</div>
+		<!-- Undermeny slut -->
+	</div>
+	<!-- menu item slut -->
+
+	<!-- menu item start -->
+	<div class="menuitem">
+		<table>
+		 <tr>
+		  <td class="mainmenuicon"> <img src="images/menu_personnel.png" alt="Personnel" border="0"> </td>
+		  <td class="mainmenutext"> <a href="personnel_registry.html">Personnel Registry</a>&nbsp;&nbsp; </td>
+		 </tr>
+		</table>
+	</div>
+	<!-- menu item slut -->
+
+</div>
+
+<div style="clear: both;"></div>
+
+<!--             Meny slut           -->
+
+
+<!--            Info start           -->
+	
+<div class="infodiv">
+<h1>Research Database: </h1>
+
+    <div>
+        <!-- Virus info details -->
+        <table>
+            <tr>
+                <td class="topinfoleft" rowspan="2" width="320"> <b><span id="info_objectNumber"></span></b>  <span id="info_objectName"></span></td>
+                <td class="topinforight" width="220" height="20">Created: <span id="info_objectCreateDate"></span> | <span id="info_objectCreateTime"></span></td>
+            </tr>
+            <tr>
+                <td class="topinforight" height="20">By: <span id="info_objectCreator"></span> </td>
+            </tr>
+        </table>
+    </div>
+    <!-- objectText container -->
+    <div class="virusinfo">
+        <div id="info_objectText"></div>
+    </div>
+    <!-- Button navigates to researchdatabase_object_edit.html -->
+    <div>
+        <input class="editbutton" type="button" value="Edit info" onClick="window.location.href='researchdatabase_object_edit.html?objectName=' + encodeURIComponent(target)" />
+    </div>
+
+</div>
+
+<!--    Info slut   -->
+
+</body>
+</html>
